@@ -26,4 +26,6 @@ The enquiry form opens an email draft in the visitor’s mail app. Visitors can 
 
 ## Hosting
 
-GitHub Pages serves the build at `/Consultancy/`. The site uses hash links for individual sections, including [the journal](https://15adi15.github.io/Consultancy/#journey).
+Pushing to `main` runs the [Pages workflow](.github/workflows/pages.yml). It installs locked dependencies, lints the project, builds it for `/Consultancy/` and deploys the contents of `dist`. The site uses hash links for individual sections, including [the journal](https://15adi15.github.io/Consultancy/#journey).
+
+To preview the same URL structure locally, run `npm run build -- --base=/Consultancy/` followed by `npm run preview -- --base=/Consultancy/`.
