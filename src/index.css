@@ -1,0 +1,130 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  position: relative;
+  --forest: #29462e;
+  --green: #537343;
+  --ink: #243b29;
+  --paper: #fbf8ee;
+  --muted: #515b49;
+  --kraft: #825c3e;
+  --accent: #dbe9b9;
+  --line: #cfcfba;
+  --serif: Newsreader, Georgia, serif;
+  --gutter: clamp(24px, 6.3vw, 128px);
+  --header: clamp(80px, 6.5vw, 102px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 100%/1.55 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: 74px;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+body:has(dialog[open]) { overflow: hidden; }
+a { text-decoration: none; color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+img, svg { display: block; }
+svg { flex: none; }
+.lucide { stroke-width: 1.7; }
+::selection { background: var(--accent); color: var(--forest); }
+:focus-visible { outline: 3px solid #9c6c39; outline-offset: 4px; }
+.skip-link { position: fixed; inset: 8px auto auto 8px; z-index: 20; background: white; padding: 14px; transform: translateY(-140%); }
+.skip-link:focus { transform: none; }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 1550px); margin-inline: auto; }
+.section { padding-block: clamp(85px, 8.6vw, 158px); }
+h1, h2, h3 { font-weight: 500; line-height: 1.05; letter-spacing: -.032em; }
+h2 { font: 455 clamp(3rem, 5.25vw, 6rem)/1.02 var(--serif); letter-spacing: -.045em; }
+em { font: italic 410 1em/1 var(--serif); letter-spacing: -.035em; color: var(--green); }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: .74rem;
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: .16em;
+  color: var(--kraft);
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+.eyebrow::before { content: ''; width: 38px; height: 2px; background: currentColor; }
+.button, .nav-contact, .round-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  border-radius: 100px;
+  transition: background .22s, color .22s, border-color .22s, transform .22s;
+}
+.button {
+  padding: 0 26px;
+  gap: 22px;
+  min-height: 56px;
+  background: var(--forest);
+  color: var(--paper);
+  font-size: .98rem;
+  letter-spacing: -.02em;
+}
+.button svg, .nav-contact svg, .text-link svg, .meet-link svg { transition: transform .24s; }
+.button:hover { transform: translateY(-2px); background: #44643e; }
+.button:hover svg, .nav-contact:hover svg, .text-link:hover svg, .meet-link:hover svg { transform: translate(2px, -2px); }
+.button:active { transform: scale(.98); }
+.text-link {
+  display: inline-flex;
+  border-bottom: 1px solid currentColor;
+  align-items: center;
+  gap: 10px;
+  padding-block: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--green);
+}
+.round-button { width: 48px; height: 48px; border: 1px solid #35512c66; }
+.round-button svg { width: 21px; }
+.round-button:hover, .nav-contact:hover { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+
+@media (max-width: 900px) {
+  :root { --header: 76px; --gutter: 5vw; scroll-padding-top: 70px; }
+}
+@media (max-width: 650px) {
+  :root { --gutter: max(5.8vw, 20px); --header: 72px; }
+  h2 { font-size: clamp(2.5rem, 10.5vw, 3.5rem); }
+  .section { padding-block: 68px; }
+  .eyebrow { font-size: .65rem; gap: 11px; margin-bottom: 18px; }
+  .eyebrow::before { width: 28px; }
+  .button { min-height: 49px; padding-inline: 20px; font-size: .9rem; gap: 13px; }
+  .round-button { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,33 @@
+.resource-scene { width: 100%; margin-top: auto; overflow: visible; pointer-events: none; }
+.resource-scene path, .grove, .boat, .vapour { filter: drop-shadow(0 3px 3px #4a351f38); }
+.grove path { filter: none; }
+.folded-pine {
+  transform-origin: 0 0;
+  transform: scale(var(--size));
+  transition: transform .42s cubic-bezier(.2,.9,.3,1.3);
+}
+.in-view .folded-pine { transition-delay: calc(24ms * var(--order)); }
+.river { transform: translateY(var(--rise)); }
+.sailing { transform: translateX(var(--sail)); }
+.river, .sailing { transition: transform .65s ease-out; }
+.boat {
+  transform-origin: 0 116px;
+  animation: drift 3s ease-in-out infinite alternate;
+}
+.wave { animation: flow 10s linear infinite; }
+.wave:nth-last-child(2) { animation-duration: 8s; animation-direction: reverse; }
+.wave:last-child { animation-duration: 14s; }
+.vapour {
+  transform-origin: 135px 40px;
+  transform: scale(var(--steam));
+  transition: transform .65s;
+  animation: billow 3s ease-in-out alternate infinite;
+}
+@keyframes drift { from { transform: translateY(3px) rotate(-5deg); } to { transform: translateY(-5px) rotate(5deg); } }
+@keyframes flow { to { transform: translateX(-300px); } }
+@keyframes billow { to { translate: 5px -4px; opacity: .73; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .resource-scene:not(.in-view) .folded-pine { transform: scale(.08); }
+  .resource-scene:not(.in-view) * { animation-play-state: paused; }
+}

@@ -1,0 +1,103 @@
+.expertise-grid, .profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(52px, 7.3vw, 145px);
+  align-items: center;
+}
+.expertise-grid { grid-template-rows: auto 1fr; }
+.section-head { padding-top: 8px; }
+.machine-photo {
+  grid-area: 1 / 2 / 3 / 3;
+  aspect-ratio: 1;
+  position: relative;
+  background: #fffcf4;
+  transform: rotate(1.4deg);
+  padding: 2.2% 2.2% 5%;
+  box-shadow: 0 3px 8px #7756221f, 0 18px 32px -14px #7756224a;
+}
+.machine-photo::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  background: #d2ba89be url('../assets/grain.svg');
+  width: 28%;
+  aspect-ratio: 4;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -45%) rotate(-6deg);
+}
+.machine-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 77% center; animation: reveal-photo .5s ease-out; }
+@keyframes reveal-photo { from { opacity: .6; transform: scale(1.04); } }
+.services { margin-top: clamp(32px, 3.3vw, 70px); align-self: start; border-top: 1px solid var(--line); }
+.service { --inset: clamp(38px, 3.4vw, 68px); border-bottom: 1px solid var(--line); }
+.service h3 button {
+  display: grid;
+  grid-template-columns: var(--inset) 1fr auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  font-size: clamp(1.15rem, 1.78vw, 2rem);
+  letter-spacing: -.02em;
+  padding: 25px 0;
+  line-height: 1.2;
+}
+.service h3 button:hover { color: var(--green); }
+.service h3 button span { font-size: .82rem; color: var(--green); letter-spacing: .03em; }
+.service h3 svg { transition: transform .32s; margin-left: 12px; }
+.service h3 button[aria-expanded="true"] svg { transform: rotate(45deg); }
+.service-detail { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s ease, opacity .3s; }
+.service-detail[inert] { grid-template-rows: 0fr; opacity: 0; }
+.service-detail > div { overflow: hidden; padding-inline: var(--inset) 15px; }
+.service p, .profile p, .calc-intro, .method p { font-size: clamp(1rem, 1.18vw, 1.2rem); line-height: 1.7; color: var(--muted); }
+.service .text-link { margin: 16px 0 29px; font-size: .92rem; }
+.service .text-link:focus-visible { outline-offset: 0; }
+.profile { grid-template-columns: .85fr 1fr; gap: clamp(48px, 9vw, 176px); }
+.profile img { width: 100%; max-height: 650px; height: auto; object-fit: cover; object-position: 50% 37%; border-radius: 10px; }
+.profile h2 em { display: block; padding-top: .09em; }
+.profile p { max-width: 32em; margin-top: 1em; }
+.profile .role { font-weight: 550; color: var(--ink); font-size: clamp(1.05rem, 1.4vw, 1.4rem); letter-spacing: -.022em; margin-bottom: 1.6em; }
+.profile-links { display: flex; gap: 14px 28px; flex-wrap: wrap; margin-top: 25px; }
+.contact, footer { background: #e7ecd5 url('../assets/grain.svg'); }
+.contact { position: relative; isolation: isolate; overflow: clip; }
+.contact h2 { font-size: clamp(3.2rem, 5.8vw, 7rem); }
+.growth-rings {
+  position: absolute;
+  width: min(50%, 960px);
+  right: -9%;
+  top: 50%;
+  transform: translateY(-50%);
+  stroke: #82703c67;
+  mask-image: linear-gradient(90deg, transparent, black 48%);
+  z-index: -1;
+}
+.contact-links, .footer-inner, .footer-inner > a:last-child { display: flex; align-items: center; }
+.contact-links { margin-top: 42px; gap: 32px; }
+.contact-links a { font-size: 1.1rem; border-bottom: 1px solid var(--green); }
+.contact-links a:hover, .footer-inner > a:last-child:hover { color: var(--kraft); }
+.footer-inner { justify-content: space-between; padding-block: 36px; border-top: 1px solid #9da68088; }
+.footer-inner small { font-size: .84rem; color: var(--muted); }
+.footer-inner > a:last-child { gap: 10px; font-size: .95rem; }
+
+@media (max-width: 960px) {
+  .expertise-grid, .profile { column-gap: 5vw; }
+  .expertise-grid { grid-template-columns: 1.2fr 1fr; }
+  .machine-photo { aspect-ratio: 3/4; }
+  .profile { grid-template-columns: .8fr 1fr; }
+  .profile img { aspect-ratio: 3/4; }
+  .contact h2 em { display: block; padding-top: .08em; }
+}
+@media (max-width: 760px) {
+  .expertise-grid, .profile { grid-template-columns: 1fr; gap: 30px; }
+  .machine-photo { grid-area: auto; aspect-ratio: 1.65; }
+  .services { margin: 0; }
+  .service { --inset: 32px; }
+  .service h3 button { padding-block: 20px; }
+  .service-detail > div { padding-right: 0; }
+  .profile img { aspect-ratio: 1.08; }
+  .profile .role { margin-bottom: 1em; }
+  .contact-links { align-items: start; flex-direction: column; margin-top: 32px; gap: 22px; }
+  .growth-rings { width: 92%; right: -40%; top: 60%; opacity: .72; }
+  .footer-inner { flex-wrap: wrap; gap: 26px; }
+  .footer-inner small { order: 1; width: 100%; }
+  .footer-inner .brand-name { display: none; }
+}
